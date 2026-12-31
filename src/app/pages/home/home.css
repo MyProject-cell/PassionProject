@@ -215,10 +215,20 @@
 .card-cover {
     position: relative;
     height: 210px;
-    display: grid;
-    place-items: center;
     border-bottom: 4px solid var(--ink);
     overflow: hidden;
+}
+
+.card-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.game-cover .card-cover-image,
+.manga-cover .card-cover-image {
+    object-fit: contain;
 }
 
 .game-cover {
@@ -241,26 +251,9 @@
     background-size: 22px 22px;
 }
 
-.cover-symbol {
-    width: 116px;
-    height: 116px;
-    display: grid;
-    place-items: center;
-    border: 5px solid var(--ink);
-    background: #fff;
-    box-shadow: 8px 8px 0 var(--ink);
-    font-family: "Lexend Mega", "Public Sans", Arial, sans-serif;
-    font-size: 4.2rem;
-    font-weight: 900;
-    transform: rotate(-5deg);
-}
-
-.manga-cover .cover-symbol {
-    transform: rotate(4deg);
-}
-
 .cover-tag {
     position: absolute;
+    z-index: 1;
     left: 14px;
     bottom: 12px;
     padding: 7px 9px;
@@ -420,4 +413,19 @@
     .ticker .ticker-copy {
         display: none;
     }
+}
+.logo-name {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 900;
+}
+
+.logo-a {
+    margin: 0 3px;
+    padding: 2px 5px;
+    border: 2px solid #111;
+    background: #ff5a36;
+    box-shadow: 2px 2px 0 #111;
+    line-height: 1;
 }

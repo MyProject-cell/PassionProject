@@ -1,2 +1,4 @@
-export const API_BASE_URL = 'http://localhost:8000/api';
-export const API_ORIGIN = 'http://localhost:8000';
+import { environment } from '../../environments/environment';
+
+export const API_BASE_URL = environment.apiBaseUrl;
+export const API_ORIGIN = environment.apiOrigin;
