@@ -1,0 +1,35 @@
+<main class="catalog-page catalog-page--movies">
+    <nav class="nb-navbar catalog-nav" aria-label="Navigation principale">
+        <a routerLink="/" class="nb-navbar-brand catalog-brand" aria-label="Retour à l'accueil">
+            <span class="catalog-brand-mark" aria-hidden="true">A</span>
+            <span>L'OAZIZ</span>
+        </a>
+        <ul class="nb-navbar-nav">
+            <li class="nb-navbar-item"><a routerLink="/games" class="nb-navbar-link">Jeux</a></li>
+            <li class="nb-navbar-item"><a routerLink="/movies" class="nb-navbar-link active" aria-current="page">Films</a></li>
+            <li class="nb-navbar-item"><a routerLink="/mangas" class="nb-navbar-link">Mangas</a></li>
+        </ul>
+    </nav>
+
+    <header class="catalog-header">
+        <p class="catalog-eyebrow">02 / Films</p>
+        <h1>PROJECTEUR ON.</h1>
+        <p>On pose ses fesses et on profite du CINÉMA.</p>
+    </header>
+
+    <section class="catalog-list" id="selection" aria-label="Sélection de films">
+        @if (loading()) {
+            <p class="catalog-status" role="status">Chargement des films…</p>
+        } @else if (error()) {
+            <p class="catalog-status catalog-status--error" role="alert">{{ error() }}</p>
+        } @else if (movies().length === 0) {
+            <p class="catalog-status" role="status">Aucun film à afficher pour le moment.</p>
+        } @else {
+            @for (movie of movies(); track movie.id) {
+                <app-work-card [work]="movie" [category]="category" />
+            }
+        }
+    </section>
+
+    <a routerLink="/" class="nb-button default catalog-back">← Retour à l'accueil</a>
+</main>

@@ -1,0 +1,96 @@
+<article
+    class="nb-card work-card"
+    [class.work-card--games]="category() === 'games'"
+    [class.work-card--movies]="category() === 'movies'"
+    [class.work-card--mangas]="category() === 'mangas'">
+    <div class="work-featured">
+        <div class="work-visual">
+            @if (imageUrl(work().gif); as gif) {
+                <img
+                    class="work-featured-image"
+                    [src]="gif"
+                    [alt]="'GIF illustrant ' + work().title"
+                    loading="lazy">
+            } @else if (imageUrl(work().Images); as image) {
+                <img
+                    class="work-featured-image"
+                    [src]="image"
+                    [alt]="'Illustration de ' + work().title"
+                    loading="lazy">
+            } @else {
+                <div class="work-visual-placeholder" aria-hidden="true">{{ work().title }}</div>
+            }
+        </div>
+
+        <div class="nb-card-content work-copy">
+            <p class="work-kicker">{{ work().genre }} · {{ categoryLabel() }}</p>
+            <h2 class="nb-card-title">{{ work().title }}</h2>
+            <section class="work-synopsis">
+                <h3>Synopsis</h3>
+                <p class="work-lead">{{ synopsis().lead }}</p>
+                <div class="work-synopsis-body">
+                    @for (paragraph of synopsis().paragraphs; track $index) {
+                        <p>{{ paragraph }}</p>
+                    }
+                </div>
+            </section>
+            <details class="work-review">
+                <summary>Lire mon avis</summary>
+                <p>{{ work().avis }}</p>
+            </details>
+            <dl class="work-details">
+                @for (detail of details(); track detail.label) {
+                    <div>
+                        <dt>{{ detail.label }}</dt>
+                        <dd>{{ detail.value }}</dd>
+                    </div>
+                }
+            </dl>
+        </div>
+    </div>
+
+    <section class="work-gallery" [attr.aria-label]="'Galerie de ' + work().title">
+        <h3>Galerie</h3>
+        @if (galleryImages().length > 0) {
+            <div class="work-gallery-grid">
+                @for (image of galleryImages(); track image.id) {
+                    <button
+                        type="button"
+                        class="work-gallery-item"
+                        [attr.aria-label]="'Agrandir ' + (image.alt_text || work().title)"
+                        (click)="openImage(image)">
+                        @if (imageUrl(image.image); as source) {
+                            <img
+                                [src]="source"
+                                [alt]="image.alt_text || 'Image de ' + work().title"
+                                loading="lazy">
+                        }
+                    </button>
+                }
+            </div>
+        } @else {
+            <p class="work-gallery-empty">Aucune image de galerie pour le moment.</p>
+        }
+    </section>
+</article>
+
+@if (selectedImage(); as image) {
+    <div class="work-lightbox" role="presentation" (click)="closeImage()">
+        <div
+            class="work-lightbox-panel"
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="'Image de ' + work().title"
+            (click)="$event.stopPropagation()">
+            <button type="button" class="nb-button orange work-lightbox-close" (click)="closeImage()">
+                Fermer ×
+            </button>
+            @if (imageUrl(image.image); as source) {
+                <img
+                    class="work-lightbox-image"
+                    [src]="source"
+                    [alt]="image.alt_text || 'Image de ' + work().title">
+            }
+        </div>
+    </div>
+}

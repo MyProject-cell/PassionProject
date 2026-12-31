@@ -1,0 +1,35 @@
+<main class="catalog-page catalog-page--games">
+    <nav class="nb-navbar catalog-nav" aria-label="Navigation principale">
+        <a routerLink="/" class="nb-navbar-brand catalog-brand" aria-label="Retour à l'accueil">
+            <span class="catalog-brand-mark" aria-hidden="true">A</span>
+            <span>L'OAZIZ</span>
+        </a>
+        <ul class="nb-navbar-nav">
+            <li class="nb-navbar-item"><a routerLink="/games" class="nb-navbar-link active" aria-current="page">Jeux</a></li>
+            <li class="nb-navbar-item"><a routerLink="/movies" class="nb-navbar-link">Films</a></li>
+            <li class="nb-navbar-item"><a routerLink="/mangas" class="nb-navbar-link">Mangas</a></li>
+        </ul>
+    </nav>
+
+    <header class="catalog-header">
+        <p class="catalog-eyebrow">01 / Jeux vidéo</p>
+        <h1>À LA MANETTE.</h1>
+        <p>BG3, KH2, bref... que des classiques ici.</p>
+    </header>
+
+    <section class="catalog-list" id="selection" aria-label="Sélection de jeux">
+        @if (loading()) {
+            <p class="catalog-status" role="status">Chargement des jeux…</p>
+        } @else if (error()) {
+            <p class="catalog-status catalog-status--error" role="alert">{{ error() }}</p>
+        } @else if (games().length === 0) {
+            <p class="catalog-status" role="status">Aucun jeu à afficher pour le moment.</p>
+        } @else {
+            @for (game of games(); track game.id) {
+                <app-work-card [work]="game" [category]="category" />
+            }
+        }
+    </section>
+
+    <a routerLink="/" class="nb-button default catalog-back">← Retour à l'accueil</a>
+</main>

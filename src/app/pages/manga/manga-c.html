@@ -1,0 +1,35 @@
+<main class="catalog-page catalog-page--mangas">
+    <nav class="nb-navbar catalog-nav" aria-label="Navigation principale">
+        <a routerLink="/" class="nb-navbar-brand catalog-brand" aria-label="Retour à l'accueil">
+            <span class="catalog-brand-mark" aria-hidden="true">A</span>
+            <span>L'OAZIZ</span>
+        </a>
+        <ul class="nb-navbar-nav">
+            <li class="nb-navbar-item"><a routerLink="/games" class="nb-navbar-link">Jeux</a></li>
+            <li class="nb-navbar-item"><a routerLink="/movies" class="nb-navbar-link">Films</a></li>
+            <li class="nb-navbar-item"><a routerLink="/mangas" class="nb-navbar-link active" aria-current="page">Mangas</a></li>
+        </ul>
+    </nav>
+
+    <header class="catalog-header">
+        <p class="catalog-eyebrow">03 / Mangas</p>
+        <h1>TOURNEZ LA PAGE.</h1>
+        <p>C'est comme les comics mais sans couleur, mais ça reste super cool.</p>
+    </header>
+
+    <section class="catalog-list" id="selection" aria-label="Sélection de mangas">
+        @if (loading()) {
+            <p class="catalog-status" role="status">Chargement des mangas…</p>
+        } @else if (error()) {
+            <p class="catalog-status catalog-status--error" role="alert">{{ error() }}</p>
+        } @else if (mangas().length === 0) {
+            <p class="catalog-status" role="status">Aucun manga à afficher pour le moment.</p>
+        } @else {
+            @for (manga of mangas(); track manga.id) {
+                <app-work-card [work]="manga" [category]="category" />
+            }
+        }
+    </section>
+
+    <a routerLink="/" class="nb-button default catalog-back">← Retour à l'accueil</a>
+</main>

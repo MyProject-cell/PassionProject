@@ -1,0 +1,116 @@
+
+<main class="passion-page">
+    <nav class="nb-navbar passion-nav" aria-label="Navigation principale">
+        <a routerLink="/" class="nb-navbar-brand" aria-label="Retour à l'accueil">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>L'OAZIZ</span>
+        </a>
+        <ul class="nb-navbar-nav">
+            <li class="nb-navbar-item">
+                <a routerLink="/games" class="nb-navbar-link">Jeux</a>
+            </li>
+            <li class="nb-navbar-item">
+                <a routerLink="/movies" class="nb-navbar-link">Films</a>
+            </li>
+            <li class="nb-navbar-item">
+                <a routerLink="/mangas" class="nb-navbar-link">Mangas</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art">
+            <img
+                class="hero-image"
+                src="/images/home-manga-hero.png"
+                alt="Illustration de manga pour l’univers de Aziz"
+                loading="eager">
+            <div class="art-badge art-badge-top">PACIFIC<br><strong>RIM</strong></div>
+            <div class="art-badge art-badge-bottom">DRAGON<br><strong>BALL</strong></div>
+        </div>
+
+        <div class="hero-copy">
+            <p class="eyebrow">Mon univers perso · 2027</p>
+            <h1 id="hero-title">MON MONDE.<br><span>MES PASSIONS.</span></h1>
+            <p class="hero-description">
+                Jeux vidéo, cinéma et mangas. Une sélection de mondes qui m’inspirent
+                et que j’ai envie de partager.
+            </p>
+            <a href="#selection" class="nb-button orange hero-button">Découvrir ↓</a>
+        </div>
+    </section>
+
+    <div class="nb-marquee pale-yellow ticker" aria-label="Thèmes favoris">
+        <div class="nb-marquee-content">
+            @for (copy of [0, 1]; track copy) {
+                @for (theme of themes; track theme) {
+                    <span [class.ticker-copy]="copy === 1" [attr.aria-hidden]="copy === 1">{{ theme }}</span>
+                    <b [class.ticker-copy]="copy === 1" aria-hidden="true">★</b>
+                }
+            }
+        </div>
+    </div>
+
+    <section class="selection" id="selection" aria-labelledby="selection-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Ma sélection</p>
+                <h2 id="selection-title">À EXPLORER</h2>
+            </div>
+            <span class="selection-count">03 / PASSIONS</span>
+        </div>
+
+        <div class="cards">
+            <article class="nb-card pale-violet passion-card">
+                <div class="card-cover game-cover" aria-hidden="true">
+                    <span class="cover-symbol">?</span>
+                    <span class="cover-tag">RPG · AVENTURE</span>
+                </div>
+                <div class="nb-card-content">
+                    <p class="card-kicker">01 / JEUX VIDÉO</p>
+                    <h3 class="nb-card-title">On joue a quoi ?</h3>
+                    <p class="nb-card-text">
+                        RPG, rogue-like ou encore... film interactif ? Bref, que des classiques par ici.
+                    </p>
+                    <div class="nb-card-actions">
+                        <a routerLink="/games" class="nb-button default card-button">Voir les jeux →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="nb-card pale-red passion-card">
+                <div class="card-cover film-cover" aria-hidden="true">
+                    <span class="cover-symbol">●</span>
+                    <span class="cover-tag">SCI-FI · CINÉMA</span>
+                </div>
+                <div class="nb-card-content">
+                    <p class="card-kicker">02 / FILMS</p>
+                    <h3 class="nb-card-title">ABSOLUTE✋🗿🤚</h3>
+                    <p class="nb-card-text">
+                        J'ai découvert le cinéma il y a qlq mois et je crois que j'ai aimé...
+                    </p>
+                    <div class="nb-card-actions">
+                        <a routerLink="/movies" class="nb-button default card-button">Voir les films →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="nb-card pale-cyan passion-card">
+                <div class="card-cover manga-cover" aria-hidden="true">
+                    <span class="cover-symbol">口</span>
+                    <span class="cover-tag">SHŌNEN · MANGA</span>
+                </div>
+                <div class="nb-card-content">
+                    <p class="card-kicker">03 / MANGAS</p>
+                    <h3 class="nb-card-title">OUGA OUGA BOUQUIN</h3>
+                    <p class="nb-card-text">
+                        Lire en 2027… Mais bon, il y a quand même des œuvres qui ne sont pas mal....
+                    </p>
+                    <div class="nb-card-actions">
+                        <a routerLink="/mangas" class="nb-button default card-button">Voir les mangas →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
