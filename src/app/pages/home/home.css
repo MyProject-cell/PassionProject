@@ -395,3 +395,17 @@
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
 }
+
+/* Titre : "UN PEU DE TOUT." reste sur une seule ligne sur grand ecran */
+@media (min-width: 701px) {
+    .hero .hero-copy {
+        container-type: inline-size;
+        min-width: 0;
+    }
+
+    .hero .hero-copy h1 {
+        max-width: none;
+        white-space: nowrap;
+        font-size: min(6.8rem, 7vw, 13cqi);
+    }
+}
