@@ -381,17 +381,10 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .ticker .nb-marquee-content {
-        animation: none;
-        padding-left: 1rem;
-    }
-}
-
 .ticker .nb-marquee-content {
     width: max-content;
     padding-left: 0;
-    animation: ticker-scroll 45s linear infinite; /* plus grand = plus lent */
+    animation: ticker-scroll 90s linear infinite; /* plus grand = plus lent */
 }
 
 .ticker:hover .nb-marquee-content {
@@ -401,16 +394,4 @@
 @keyframes ticker-scroll {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ticker .nb-marquee-content {
-        width: auto;
-        flex-wrap: wrap;
-        animation: none;
-    }
-
-    .ticker .ticker-copy {
-        display: none;
-    }
 }

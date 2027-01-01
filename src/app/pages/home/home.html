@@ -41,10 +41,10 @@
 
     <div class="nb-marquee pale-yellow ticker" aria-label="Thèmes favoris">
         <div class="nb-marquee-content">
-            @for (copy of [0, 1]; track copy) {
+            @for (copy of [0, 1, 2, 3]; track copy) {
                 @for (theme of themes; track theme) {
-                    <span [class.ticker-copy]="copy === 1" [attr.aria-hidden]="copy === 1">{{ theme }}</span>
-                    <b [class.ticker-copy]="copy === 1" aria-hidden="true">★</b>
+                    <span [class.ticker-copy]="copy > 0" [attr.aria-hidden]="copy > 0">{{ theme }}</span>
+                    <b [class.ticker-copy]="copy > 0" aria-hidden="true">★</b>
                 }
             }
         </div>
