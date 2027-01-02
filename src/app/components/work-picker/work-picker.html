@@ -1,0 +1,15 @@
+<div class="picker" role="group" aria-label="Choisir une œuvre">
+    @for (work of works(); track work.id) {
+        <button
+            type="button"
+            class="picker-item"
+            [class.picker-item--active]="work.id === selectedId()"
+            [attr.aria-pressed]="work.id === selectedId()"
+            (click)="picked.emit(work.id)">
+            @if (thumbnail(work); as source) {
+                <img [src]="source" alt="" loading="lazy">
+            }
+            <span>{{ work.title }}</span>
+        </button>
+    }
+</div>

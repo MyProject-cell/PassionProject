@@ -1,18 +1,23 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WorkCard } from '../../components/work-card/work-card';
+import { WorkPicker } from '../../components/work-picker/work-picker';
 import { Movie } from '../../models/movie';
 import { MovieService } from '../../services/movie.service';
 
 @Component({
   selector: 'app-movie-c',
-  imports: [RouterLink, WorkCard],
+  imports: [RouterLink, WorkCard, WorkPicker],
   templateUrl: './movie-c.html',
 })
 export class MovieC {
   readonly category = 'movies' as const;
   private readonly movieService = inject(MovieService);
   readonly movies = signal<Movie[]>([]);
+  readonly selectedId = signal<number | null>(null);
+  readonly current = computed(
+    () => this.movies().find((item) => item.id === this.selectedId()) ?? this.movies()[0]
+  );
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 

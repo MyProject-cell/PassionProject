@@ -1,18 +1,23 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WorkCard } from '../../components/work-card/work-card';
+import { WorkPicker } from '../../components/work-picker/work-picker';
 import { Manga } from '../../models/manga';
 import { MangaService } from '../../services/manga.service';
 
 @Component({
   selector: 'app-manga-c',
-  imports: [RouterLink, WorkCard],
+  imports: [RouterLink, WorkCard, WorkPicker],
   templateUrl: './manga-c.html',
 })
 export class MangaC {
   readonly category = 'mangas' as const;
   private readonly mangaService = inject(MangaService);
   readonly mangas = signal<Manga[]>([]);
+  readonly selectedId = signal<number | null>(null);
+  readonly current = computed(
+    () => this.mangas().find((item) => item.id === this.selectedId()) ?? this.mangas()[0]
+  );
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 

@@ -1,0 +1,44 @@
+.picker {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 4px 10px 14px 4px;
+    margin-bottom: 24px;
+}
+
+.picker-item {
+    flex: 0 0 190px;
+    padding: 0;
+    border: 3px solid #111;
+    background: #fff;
+    box-shadow: 5px 5px 0 #111;
+    font: inherit;
+    font-weight: 900;
+    text-align: left;
+    cursor: pointer;
+}
+
+.picker-item img {
+    display: block;
+    width: 100%;
+    height: 108px;
+    object-fit: cover;
+    border-bottom: 3px solid #111;
+}
+
+.picker-item span {
+    display: block;
+    padding: 9px 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.picker-item:hover {
+    transform: translateY(-2px);
+}
+
+.picker-item--active {
+    background: #111;
+    color: #fff;
+}

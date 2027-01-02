@@ -24,7 +24,10 @@
         } @else if (mangas().length === 0) {
             <p class="catalog-status" role="status">Aucun manga à afficher pour le moment.</p>
         } @else {
-            @for (manga of mangas(); track manga.id) {
+            @if (mangas().length > 1) {
+                <app-work-picker [works]="mangas()" [selectedId]="current().id" (picked)="selectedId.set($event)" />
+            }
+            @for (manga of [current()]; track manga.id) {
                 <app-work-card [work]="manga" [category]="category" />
             }
         }

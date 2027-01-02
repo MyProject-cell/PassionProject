@@ -24,7 +24,10 @@
         } @else if (games().length === 0) {
             <p class="catalog-status" role="status">Aucun jeu à afficher pour le moment.</p>
         } @else {
-            @for (game of games(); track game.id) {
+            @if (games().length > 1) {
+                <app-work-picker [works]="games()" [selectedId]="current().id" (picked)="selectedId.set($event)" />
+            }
+            @for (game of [current()]; track game.id) {
                 <app-work-card [work]="game" [category]="category" />
             }
         }

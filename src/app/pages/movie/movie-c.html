@@ -24,7 +24,10 @@
         } @else if (movies().length === 0) {
             <p class="catalog-status" role="status">Aucun film à afficher pour le moment.</p>
         } @else {
-            @for (movie of movies(); track movie.id) {
+            @if (movies().length > 1) {
+                <app-work-picker [works]="movies()" [selectedId]="current().id" (picked)="selectedId.set($event)" />
+            }
+            @for (movie of [current()]; track movie.id) {
                 <app-work-card [work]="movie" [category]="category" />
             }
         }
